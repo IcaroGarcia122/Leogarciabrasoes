@@ -1,0 +1,6 @@
+{
+  "name": "Léo Garcia Brasões",
+  "description": "Pesquisa heráldica, criação e reprodução artesanal de brasões familiares em couro por pirogravura sem tintas. Mais de 25 anos eternizando histórias de família.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

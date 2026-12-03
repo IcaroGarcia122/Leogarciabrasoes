@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  --color-obsidian: #100A06;
+  --color-umber: #21130B;
+  --color-gold: #B58A3B;
+  --color-gold-light: #D8B66A;
+  --color-parchment: #E5D4B2;
+  --color-ivory: #F2E8D4;
+}
+
+@layer base {
+  html {
+    background-color: #100A06;
+    color: #F2E8D4;
+    font-family: var(--font-serif);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #100A06;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(181, 138, 59, 0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 45% at 85% 25%, rgba(33, 19, 11, 0.8) 0%, transparent 70%);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle tactile leather & atelier patina overlay */
+.atelier-texture {
+  background-image:
+    radial-gradient(rgba(216, 182, 106, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(16, 10, 6, 0.45) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Subtle dark wood & leather vignette surface */
+.atelier-panel {
+  background: linear-gradient(145deg, rgba(33, 19, 11, 0.82) 0%, rgba(16, 10, 6, 0.94) 100%);
+}
+
+/* Luminous golden sweep on hover */
+.gold-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(242, 232, 212, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.gold-shimmer-btn:hover::after {
+  transform: translateX(110%);
+}
+
+/* Editorial Marquee Ribbon (micheleanadao-inspired) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.atelier-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.atelier-marquee:hover .atelier-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Circular Rotating Seal */
+@keyframes atelier-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atelier-spin-svg {
+  animation: atelier-spin 22s linear infinite;
+  will-change: transform;
+}
+
+.atelier-spin-badge:hover .atelier-spin-svg {
+  animation-duration: 8s;
+}
+
+/* Custom warm dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #100A06;
+}
+::-webkit-scrollbar-thumb {
+  background: #362214;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B58A3B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-btn::after {
+    display: none;
+  }
+  .atelier-marquee-track,
+  .atelier-spin-svg {
+    animation: none !important;
+  }
+}
