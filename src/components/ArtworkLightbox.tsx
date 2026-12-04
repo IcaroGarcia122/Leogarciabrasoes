@@ -91,9 +91,10 @@ export function ArtworkLightbox({
             {/* High-Resolution Framed Plate */}
             <div className="lg:col-span-6 relative flex items-center justify-center bg-[#0B0604] border border-[#B58A3B]/20 p-4">
               <img
-                src={work.image}
+                src={work.fullImage}
                 alt={work.title}
                 referrerPolicy="no-referrer"
+                decoding="async"
                 className="max-h-[68vh] w-auto object-contain shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
               />
 

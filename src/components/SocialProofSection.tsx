@@ -8,6 +8,7 @@ import {
   ClipReveal,
   SplitText,
 } from './EditorialMotion';
+import { ViewportVideoPreview } from './ViewportVideoPreview';
 
 interface SocialProofSectionProps {
   onOpenConsultation: () => void;
@@ -107,17 +108,12 @@ export function SocialProofSection({
                     delay={idx * 0.08}
                     className="relative aspect-[9/14] bg-[#0B0604] border border-[#B58A3B]/25"
                   >
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
+                    <ViewportVideoPreview
+                      src={item.previewVideoSrc}
+                      fallbackSrc={item.videoLocalSrc}
                       poster={item.posterSrc}
                       className="w-full h-full object-cover object-[center_18%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    >
-                      <source src={item.videoLocalSrc} type="video/mp4" />
-                      <source src={item.videoFallbackSrc} type="video/mp4" />
-                    </video>
+                    />
 
                     <div
                       aria-hidden="true"
@@ -224,6 +220,7 @@ export function SocialProofSection({
                   autoPlay
                   controls
                   playsInline
+                  preload="auto"
                   poster={activeVideo.posterSrc}
                   className="w-full h-full object-contain bg-black"
                 >

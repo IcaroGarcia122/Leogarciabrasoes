@@ -10,6 +10,7 @@ export interface FamilyTestimonial {
   id: string;
   familyName: string;
   lineage: string;
+  previewVideoSrc: string;
   videoLocalSrc: string;
   videoFallbackSrc: string;
   posterSrc: string;
@@ -34,6 +35,7 @@ export const ATELIER_INFO = {
   email: 'contato@leogarciabrasoes.com.br',
   instagramHandle: '@leogarciabrasoes',
   whatsappLabel: 'Atendimento oficial via WhatsApp',
+  whatsappDisplay: '+55 42 92001-0061',
   cnpj: '', // Preencha com seu CNPJ oficial se desejar exibir no rodapé
 };
 
@@ -78,9 +80,10 @@ export const SOCIAL_PROOF_ITEMS: FamilyTestimonial[] = [
     id: 'depoimento-elias',
     familyName: 'Família Elias',
     lineage: 'Brasão Emoldurado em Ambiente Profissional',
-    videoLocalSrc: '/assets/works/social-proof-1.mp4',
+    previewVideoSrc: '/assets/optimized/videos/social-proof-1-preview.mp4',
+    videoLocalSrc: '/assets/optimized/videos/social-proof-1-full.mp4',
     videoFallbackSrc: 'https://i.imgur.com/EGfIM2n.mp4',
-    posterSrc: '/assets/works/social-proof-1-poster.jpg',
+    posterSrc: '/assets/optimized/social-proof-1-poster.webp',
     caption:
       'Depoimento em vídeo ao lado do brasão da família Elias já emoldurado e instalado na parede.',
     clientAttribution: 'Depoimento em vídeo · Obra entregue',
@@ -90,9 +93,10 @@ export const SOCIAL_PROOF_ITEMS: FamilyTestimonial[] = [
     id: 'depoimento-acervo',
     familyName: 'Coleção Particular',
     lineage: 'Relato de Cliente · Biblioteca Privada',
-    videoLocalSrc: '/assets/works/social-proof-2.mp4',
+    previewVideoSrc: '/assets/optimized/videos/social-proof-2-preview.mp4',
+    videoLocalSrc: '/assets/optimized/videos/social-proof-2-full.mp4',
     videoFallbackSrc: 'https://i.imgur.com/cLy3ItA.mp4',
-    posterSrc: '/assets/works/social-proof-2-poster.jpg',
+    posterSrc: '/assets/optimized/social-proof-2-poster.webp',
     caption:
       'Relato em vídeo sobre a pesquisa heráldica e o significado da peça recebida pelo ateliê.',
     clientAttribution: 'Depoimento em vídeo · Cliente do ateliê',

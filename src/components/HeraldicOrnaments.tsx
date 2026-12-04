@@ -38,8 +38,11 @@ export function CrownedLionEmblem({
   return (
     <div className={`relative overflow-hidden rounded-full ${className}`}>
       <img
-        src="/assets/works/logo-leao-coroado.png"
+        src="/assets/optimized/logo-leao-coroado.webp"
         alt={alt}
+        width={160}
+        height={143}
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
         className="w-full h-full object-contain mix-blend-lighten scale-110 select-none"

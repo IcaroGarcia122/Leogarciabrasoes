@@ -44,10 +44,13 @@ export function ConversionCTA({ onOpenConsultation }: ConversionCTAProps) {
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <img
-          src="/assets/works/cta-atelier-fundo.png"
+          src="/assets/optimized/cta-atelier-fundo.webp"
           alt=""
+          width={1040}
+          height={941}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center opacity-80 brightness-[0.95] contrast-[1.05]"
         />
       </motion.div>

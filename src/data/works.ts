@@ -3,6 +3,8 @@ export interface CoatOfArmsWork {
   title: string;
   familyName: string;
   image: string;
+  mobileImage: string;
+  fullImage: string;
   technique: string;
   frame: string;
   origin: string;
@@ -10,7 +12,9 @@ export interface CoatOfArmsWork {
   featured?: boolean;
 }
 
-export const WHATSAPP_BASE = 'https://wa.me/5500000000000';
+export const WHATSAPP_NUMBER = '5542920010061';
+export const WHATSAPP_DISPLAY = '+55 42 92001-0061';
+export const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const INSTAGRAM_URL = 'https://www.instagram.com/leogarciabrasoes/';
 
 export function buildWhatsAppUrl(surname?: string, notes?: string): string {
@@ -26,7 +30,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'abdallah',
     title: 'Brasão da Família Abdallah',
     familyName: 'Abdallah',
-    image: encodeURI('/assets/aistudio/Brasão Abdallah em Moldura Dourada (1).png'),
+    image: '/assets/optimized/works/abdallah-card.webp',
+    mobileImage: '/assets/optimized/works/abdallah-mobile.webp',
+    fullImage: '/assets/optimized/works/abdallah-full.webp',
     technique: 'Pirogravura e policromia sobre couro legítimo',
     frame: 'Moldura barroca talhada em dourado envelhecido',
     origin: 'Tradição Oriental & Heráldica Clássica',
@@ -38,7 +44,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'bortoletto',
     title: 'Brasão da Família Bortoletto',
     familyName: 'Bortoletto',
-    image: encodeURI('/assets/aistudio/Brasão Bortoletto em Moldura Barroca Dourada.png'),
+    image: '/assets/optimized/works/bortoletto-card.webp',
+    mobileImage: '/assets/optimized/works/bortoletto-mobile.webp',
+    fullImage: '/assets/optimized/works/bortoletto-full.webp',
     technique: 'Pirogravura pura em couro sem tintas',
     frame: 'Moldura barroca ornada em folha de ouro',
     origin: 'Linhagem Italiana',
@@ -49,7 +57,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'fernandes',
     title: 'Brasão da Família Fernandes',
     familyName: 'Fernandes',
-    image: encodeURI('/assets/aistudio/Brasão Fernandes em Moldura Barroca Dourada.png'),
+    image: '/assets/optimized/works/fernandes-card.webp',
+    mobileImage: '/assets/optimized/works/fernandes-mobile.webp',
+    fullImage: '/assets/optimized/works/fernandes-full.webp',
     technique: 'Pirogravura artesanal e acabamento clássico em couro',
     frame: 'Moldura barroca dourada com detalhes em alto-relevo',
     origin: 'Linhagem Ibérica',
@@ -60,7 +70,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'guerra',
     title: 'Brasão da Família Guerra',
     familyName: 'Guerra',
-    image: encodeURI('/assets/aistudio/Brasão Guerra em Moldura Barroca Dourada.png'),
+    image: '/assets/optimized/works/guerra-card.webp',
+    mobileImage: '/assets/optimized/works/guerra-mobile.webp',
+    fullImage: '/assets/optimized/works/guerra-full.webp',
     technique: 'Pirogravura artesanal de precisão em couro legítimo',
     frame: 'Moldura barroca dourada entalhada',
     origin: 'Linhagem Ibérica',
@@ -71,7 +83,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'rech',
     title: 'Brasão da Família Rech',
     familyName: 'Rech',
-    image: encodeURI('/assets/aistudio/Brasão Rech em Moldura Dourada Ornada.png'),
+    image: '/assets/optimized/works/rech-card.webp',
+    mobileImage: '/assets/optimized/works/rech-mobile.webp',
+    fullImage: '/assets/optimized/works/rech-full.webp',
     technique: 'Pirogravura e sombreado térmico sobre couro selecionado',
     frame: 'Moldura dourada ornada com friso clássico',
     origin: 'Tradição Europeia',
@@ -82,7 +96,9 @@ export const WORKS_COLLECTION: CoatOfArmsWork[] = [
     id: 'franco',
     title: 'Brasão da Família Franco',
     familyName: 'Franco',
-    image: encodeURI('/assets/aistudio/moldura_nova_com_brasao_franco.png'),
+    image: '/assets/optimized/works/franco-card.webp',
+    mobileImage: '/assets/optimized/works/franco-mobile.webp',
+    fullImage: '/assets/optimized/works/franco-full.webp',
     technique: 'Pirogravura artesanal em couro legítimo',
     frame: 'Moldura barroca dourada trabalhada',
     origin: 'Linhagem Franco-Ibérica',

@@ -141,7 +141,7 @@ export function Footer() {
                 className="inline-flex items-center gap-3 text-[#E5D4B2]/85 hover:text-[#D8B66A] transition-colors w-fit"
               >
                 <WhatsAppGoldIcon className="w-4 h-4 text-[#B58A3B]" />
-                <span>WhatsApp · Atendimento Direto</span>
+                <span>WhatsApp · {ATELIER_INFO.whatsappDisplay}</span>
               </a>
 
               <a

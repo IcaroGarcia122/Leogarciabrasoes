@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 const EMBERS = [
   { id: 1, left: '8%', top: '82%', size: 3, duration: 14, delay: 0, drift: 22 },
@@ -11,9 +10,6 @@ const EMBERS = [
   { id: 7, left: '74%', top: '90%', size: 3.5, duration: 14.5, delay: 5.1, drift: 20 },
   { id: 8, left: '83%', top: '74%', size: 2.5, duration: 16.5, delay: 2.9, drift: -16 },
   { id: 9, left: '92%', top: '86%', size: 3, duration: 15.5, delay: 1.9, drift: 14 },
-  { id: 10, left: '12%', top: '44%', size: 2, duration: 20, delay: 6.2, drift: 18 },
-  { id: 11, left: '48%', top: '52%', size: 2.5, duration: 18.5, delay: 3.1, drift: -15 },
-  { id: 12, left: '87%', top: '48%', size: 2, duration: 17.5, delay: 4.2, drift: -22 },
 ];
 
 export function AtelierEmbers() {
@@ -23,28 +19,20 @@ export function AtelierEmbers() {
       className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
     >
       {EMBERS.map((ember) => (
-        <motion.span
+        <span
           key={ember.id}
-          initial={{ opacity: 0, y: 0, x: 0, scale: 0.8 }}
-          animate={{
-            opacity: [0, 0.55, 0.35, 0.65, 0],
-            y: [-10, -180, -340],
-            x: [0, ember.drift, ember.drift * 0.4],
-            scale: [0.8, 1.2, 0.9],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: ember.duration,
-            delay: ember.delay,
-            ease: 'easeInOut',
-          }}
-          className="absolute rounded-full bg-[#D8B66A] shadow-[0_0_8px_rgba(216,182,106,0.75)] will-change-transform"
-          style={{
-            left: ember.left,
-            top: ember.top,
-            width: `${ember.size}px`,
-            height: `${ember.size}px`,
-          }}
+          className="atelier-ember absolute rounded-full bg-[#D8B66A] shadow-[0_0_8px_rgba(216,182,106,0.75)]"
+          style={
+            {
+              left: ember.left,
+              top: ember.top,
+              width: `${ember.size}px`,
+              height: `${ember.size}px`,
+              '--ember-duration': `${ember.duration}s`,
+              '--ember-delay': `${ember.delay}s`,
+              '--ember-drift': `${ember.drift}px`,
+            } as React.CSSProperties
+          }
         />
       ))}
     </div>

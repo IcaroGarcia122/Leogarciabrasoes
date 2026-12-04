@@ -8,10 +8,12 @@ import {
   RotatingAtelierSeal,
   SplitText,
 } from './EditorialMotion';
+import { ViewportVideoPreview } from './ViewportVideoPreview';
 
-const VIDEO_LOCAL_SRC = '/assets/works/atelier-leo-garcia-2.mp4';
+const VIDEO_PREVIEW_SRC = '/assets/optimized/videos/atelier-leo-garcia-2-preview.mp4';
+const VIDEO_LOCAL_SRC = '/assets/optimized/videos/atelier-leo-garcia-2-full.mp4';
 const VIDEO_FALLBACK_SRC = 'https://i.imgur.com/28LJYIZ.mp4';
-const VIDEO_POSTER_SRC = '/assets/works/atelier-leo-garcia-2-poster.jpg';
+const VIDEO_POSTER_SRC = '/assets/optimized/atelier-leo-garcia-2-poster.webp';
 
 function CornerBrassFiligree({
   position,
@@ -303,17 +305,12 @@ export function AboutArtist() {
 
                       {/* Large Video Aperture with Clip-Path Curtain Unveil */}
                       <ClipReveal className="relative aspect-[480/854] max-h-[680px] w-full bg-[#090503] shadow-[inset_0_0_24px_rgba(0,0,0,0.95)]">
-                        <video
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
+                        <ViewportVideoPreview
+                          src={VIDEO_PREVIEW_SRC}
+                          fallbackSrc={VIDEO_LOCAL_SRC}
                           poster={VIDEO_POSTER_SRC}
                           className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                        >
-                          <source src={VIDEO_LOCAL_SRC} type="video/mp4" />
-                          <source src={VIDEO_FALLBACK_SRC} type="video/mp4" />
-                        </video>
+                        />
 
                         {/* Realistic inner glass/rabbet shadow & lower vignette */}
                         <div
@@ -421,6 +418,7 @@ export function AboutArtist() {
                   autoPlay
                   controls
                   playsInline
+                  preload="auto"
                   poster={VIDEO_POSTER_SRC}
                   className="w-full h-full object-contain bg-black"
                 >

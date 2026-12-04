@@ -110,6 +110,30 @@
   animation-duration: 8s;
 }
 
+/* Compositor-only floating gold embers */
+@keyframes atelier-ember-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65% {
+    opacity: 0.6;
+    transform: translate3d(var(--ember-drift, 18px), -180px, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--ember-drift, 18px) * 0.45), -340px, 0) scale(0.9);
+  }
+}
+
+.atelier-ember {
+  animation: atelier-ember-float var(--ember-duration, 16s) ease-in-out var(--ember-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
 /* Custom warm dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -133,7 +157,8 @@
     display: none;
   }
   .atelier-marquee-track,
-  .atelier-spin-svg {
+  .atelier-spin-svg,
+  .atelier-ember {
     animation: none !important;
   }
 }

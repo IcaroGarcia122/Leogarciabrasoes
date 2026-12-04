@@ -21,9 +21,7 @@ interface WorksGalleryProps {
   onSelectWork: (work: CoatOfArmsWork) => void;
 }
 
-const LEFT_CREST_BG_SRC = encodeURI(
-  '/assets/works/Brasão Medieval Dourado com Leão Coroado.png'
-);
+const LEFT_CREST_BG_SRC = '/assets/optimized/crest-watermark.webp';
 
 export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
   const [isMobile, setIsMobile] = useState(false);
@@ -59,8 +57,11 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
         <img
           src={LEFT_CREST_BG_SRC}
           alt=""
+          width={560}
+          height={582}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           className="w-full h-auto object-contain sepia-[0.2] brightness-[0.82] contrast-[1.08]"
         />
       </motion.div>
@@ -246,7 +247,7 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
             className="atelier-coverflow"
             modules={[EffectCoverflow, Autoplay, Pagination, Navigation]}
           >
-            {WORKS_COLLECTION.map((work) => (
+            {WORKS_COLLECTION.map((work, idx) => (
               <SwiperSlide
                 key={work.id}
                 className={
@@ -263,9 +264,12 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
                 >
                   <img
                     src={work.image}
+                    srcSet={`${work.mobileImage} 480w, ${work.image} 780w, ${work.fullImage} 1240w`}
+                    sizes="(max-width: 639px) 235px, (max-width: 1023px) 420px, 460px"
                     alt={work.title}
                     referrerPolicy="no-referrer"
-                    loading="lazy"
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_26px_42px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
                   />
                 </button>

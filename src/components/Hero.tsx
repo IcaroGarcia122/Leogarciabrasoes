@@ -12,9 +12,8 @@ interface HeroProps {
   onOpenConsultation: () => void;
 }
 
-const HERO_BACKGROUND_SRC = encodeURI(
-  '/assets/works/Banner Heráldico em Luz Âmbar (1).png'
-);
+const HERO_BG_DESKTOP = '/assets/optimized/hero-amber.webp';
+const HERO_BG_MOBILE = '/assets/optimized/hero-amber-mobile.webp';
 
 export function Hero({ onOpenConsultation }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,7 +38,13 @@ export function Hero({ onOpenConsultation }: HeroProps) {
         className="pointer-events-none absolute inset-0 z-0 will-change-transform lg:-translate-x-[12%]"
       >
         <motion.img
-          src={HERO_BACKGROUND_SRC}
+          src={HERO_BG_DESKTOP}
+          srcSet={`${HERO_BG_MOBILE} 960w, ${HERO_BG_DESKTOP} 1672w`}
+          sizes="100vw"
+          width={1672}
+          height={941}
+          fetchPriority="high"
+          decoding="async"
           alt=""
           referrerPolicy="no-referrer"
           animate={{ scale: [1, 1.035, 1] }}
