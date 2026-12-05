@@ -109,11 +109,13 @@ export function ConversionCTA({ onOpenConsultation }: ConversionCTAProps) {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative mb-7"
             >
-              <motion.span
+              <span
                 aria-hidden="true"
-                animate={{ opacity: [0.35, 0.75, 0.35], scale: [0.92, 1.08, 0.92] }}
-                transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-3 rounded-full bg-[#B58A3B]/20 blur-xl"
+                className="pointer-events-none absolute -inset-5 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(181,138,59,0.28) 0%, transparent 70%)',
+                }}
               />
               <CrownedLionEmblem className="relative w-16 h-16" />
             </motion.div>

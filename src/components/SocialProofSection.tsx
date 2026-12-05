@@ -8,7 +8,7 @@ import {
   ClipReveal,
   SplitText,
 } from './EditorialMotion';
-import { ViewportVideoPreview } from './ViewportVideoPreview';
+import { ViewportVideoPreview, warmMediaAsset } from './ViewportVideoPreview';
 
 interface SocialProofSectionProps {
   onOpenConsultation: () => void;
@@ -101,6 +101,8 @@ export function SocialProofSection({
                 <button
                   type="button"
                   onClick={() => setActiveVideo(item)}
+                  onMouseEnter={() => warmMediaAsset(item.videoLocalSrc)}
+                  onTouchStart={() => warmMediaAsset(item.videoLocalSrc)}
                   aria-label={`Assistir depoimento com áudio: ${item.familyName}`}
                   className="w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B66A]"
                 >

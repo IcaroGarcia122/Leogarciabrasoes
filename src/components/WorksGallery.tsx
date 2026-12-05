@@ -16,6 +16,7 @@ import 'swiper/css/navigation';
 import { CoatOfArmsWork, WORKS_COLLECTION } from '../data/works';
 import { FleurDeLisDivider } from './HeraldicOrnaments';
 import { SplitText } from './EditorialMotion';
+import { warmMediaAsset } from './ViewportVideoPreview';
 
 interface WorksGalleryProps {
   onSelectWork: (work: CoatOfArmsWork) => void;
@@ -69,10 +70,8 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
       {/* Discrete Museum Spotlights from Upper Corners Pointing Toward the Coats of Arms */}
       <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 z-[1] overflow-hidden">
         {/* Top-left spotlight beam */}
-        <motion.div
-          animate={{ opacity: [0.72, 1, 0.72] }}
-          transition={{ repeat: Infinity, duration: 7.5, ease: 'easeInOut' }}
-          className="absolute -top-6 -left-6 w-[78%] sm:w-[68%] h-[92%] origin-top-left will-change-opacity"
+        <div
+          className="absolute -top-6 -left-6 w-[78%] sm:w-[68%] h-[92%] origin-top-left opacity-90"
           style={{
             background:
               'conic-gradient(from 118deg at 0% 0%, transparent 0deg, rgba(216, 182, 106, 0.025) 7deg, rgba(246, 224, 155, 0.11) 17deg, rgba(216, 182, 106, 0.03) 27deg, transparent 36deg)',
@@ -84,10 +83,8 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
         />
 
         {/* Top-right spotlight beam */}
-        <motion.div
-          animate={{ opacity: [1, 0.72, 1] }}
-          transition={{ repeat: Infinity, duration: 8.5, ease: 'easeInOut' }}
-          className="absolute -top-6 -right-6 w-[78%] sm:w-[68%] h-[92%] origin-top-right will-change-opacity"
+        <div
+          className="absolute -top-6 -right-6 w-[78%] sm:w-[68%] h-[92%] origin-top-right opacity-90"
           style={{
             background:
               'conic-gradient(from 206deg at 100% 0%, transparent 0deg, rgba(216, 182, 106, 0.03) 9deg, rgba(246, 224, 155, 0.11) 19deg, rgba(216, 182, 106, 0.025) 29deg, transparent 36deg)',
@@ -98,12 +95,25 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
           }}
         />
 
-        {/* Soft upper-corner fixture flares */}
-        <div className="absolute -top-10 -left-10 w-44 h-44 rounded-full bg-[#F6E09B]/14 blur-3xl" />
-        <div className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#F6E09B]/14 blur-3xl" />
-
-        {/* Subtle converging warm glow behind the center coat of arms */}
-        <div className="absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[620px] h-[340px] sm:h-[420px] rounded-full bg-[#D8B66A]/[0.07] blur-[110px]" />
+        {/* Soft upper-corner fixture flares & converging warm glow (zero blur filter cost) */}
+        <div
+          className="absolute -top-12 -left-12 w-56 h-56 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(246,224,155,0.14) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute -top-12 -right-12 w-56 h-56 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(246,224,155,0.14) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[640px] h-[360px] sm:h-[440px] rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(216,182,106,0.08) 0%, rgba(216,182,106,0.02) 45%, transparent 72%)',
+          }}
+        />
       </div>
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8">
@@ -166,16 +176,14 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
               transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
             }
             .atelier-coverflow .swiper-slide {
-              transition-property: transform, opacity, filter;
+              transition-property: transform, opacity;
               transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
             }
             .atelier-coverflow .swiper-slide:not(.swiper-slide-active) {
-              opacity: 0.76;
-              filter: brightness(0.74);
+              opacity: 0.56;
             }
             .atelier-coverflow .swiper-slide-active {
               opacity: 1;
-              filter: brightness(1);
             }
             .atelier-coverflow .swiper-pagination-bullet {
               width: 8px;
@@ -259,18 +267,20 @@ export function WorksGallery({ onSelectWork }: WorksGalleryProps) {
                 <button
                   type="button"
                   onClick={() => onSelectWork(work)}
+                  onMouseEnter={() => warmMediaAsset(work.fullImage)}
+                  onTouchStart={() => warmMediaAsset(work.fullImage)}
                   aria-label={`Ampliar ${work.title}`}
                   className="group relative w-full h-full flex items-center justify-center bg-transparent border-0 p-1 sm:p-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B66A]"
                 >
                   <img
                     src={work.image}
-                    srcSet={`${work.mobileImage} 480w, ${work.image} 780w, ${work.fullImage} 1240w`}
+                    srcSet={`${work.mobileImage} 440w, ${work.image} 640w, ${work.fullImage} 980w`}
                     sizes="(max-width: 639px) 235px, (max-width: 1023px) 420px, 460px"
                     alt={work.title}
                     referrerPolicy="no-referrer"
                     loading={idx < 3 ? 'eager' : 'lazy'}
                     decoding="async"
-                    className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_26px_42px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                    className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
                   />
                 </button>
               </SwiperSlide>

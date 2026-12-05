@@ -1,11 +1,3 @@
-export interface AtelierPhoto {
-  id: string;
-  src: string;
-  title: string;
-  caption: string;
-  aspect: 'landscape' | 'portrait' | 'square';
-}
-
 export interface FamilyTestimonial {
   id: string;
   familyName: string;
@@ -38,42 +30,6 @@ export const ATELIER_INFO = {
   whatsappDisplay: '+55 42 92001-0061',
   cnpj: '', // Preencha com seu CNPJ oficial se desejar exibir no rodapé
 };
-
-// Substitua ou adicione novas fotos reais do seu ateliê aqui (coloque os arquivos em public/assets/works/)
-export const ATELIER_GALLERY_PHOTOS: AtelierPhoto[] = [
-  {
-    id: 'atelier-salao',
-    src: '/assets/works/cta-atelier-fundo.png',
-    title: 'Ambiente de Exposição do Ateliê',
-    caption:
-      'Obras emolduradas em cavaletes, esfera armilar e acervo de pesquisa em iluminação âmbar.',
-    aspect: 'landscape',
-  },
-  {
-    id: 'atelier-livros',
-    src: '/assets/works/livros-heraldica-detalhe.png',
-    title: 'Biblioteca de Pesquisa Heráldica',
-    caption:
-      'Obras de referência utilizadas para localizar o primeiro brasão concedido a cada sobrenome.',
-    aspect: 'square',
-  },
-  {
-    id: 'atelier-pirogravura',
-    src: '/assets/works/detalhe-pirogravura-couro.png',
-    title: 'Pirogravura Artesanal em Couro',
-    caption:
-      'Traço manual sem tintas: luz, sombra e relevo obtidos exclusivamente pelo calor sobre o couro.',
-    aspect: 'portrait',
-  },
-  {
-    id: 'atelier-peca-mesa',
-    src: '/assets/works/hero-atelier-familia.png',
-    title: 'Obra Finalizada e Emoldurada',
-    caption:
-      'Acabamento clássico com moldura dourada entalhada e assinatura do artista.',
-    aspect: 'square',
-  },
-];
 
 export const SOCIAL_PROOF_ITEMS: FamilyTestimonial[] = [
   {

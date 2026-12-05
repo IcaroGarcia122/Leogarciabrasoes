@@ -134,6 +134,11 @@
   will-change: transform, opacity;
 }
 
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 /* Custom warm dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

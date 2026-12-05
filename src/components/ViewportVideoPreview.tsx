@@ -7,9 +7,21 @@ interface ViewportVideoPreviewProps {
   className?: string;
 }
 
+const warmedUrls = new Set<string>();
+
+export function warmMediaAsset(url: string) {
+  if (typeof document === 'undefined' || warmedUrls.has(url)) return;
+  warmedUrls.add(url);
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = url.endsWith('.mp4') ? 'video' : 'image';
+  link.href = url;
+  document.head.appendChild(link);
+}
+
 /**
- * Loads the lightweight muted preview clip only when scrolled near the viewport
- * and pauses playback automatically when scrolled out of view.
+ * Buffers the tiny faststart preview clip (~110–170 KB) when approaching the viewport
+ * and pauses playback automatically when scrolled offscreen.
  */
 export function ViewportVideoPreview({
   src,
@@ -41,7 +53,7 @@ export function ViewportVideoPreview({
           el.pause();
         }
       },
-      { rootMargin: '260px 0px', threshold: 0.05 }
+      { rootMargin: '420px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);
@@ -62,7 +74,7 @@ export function ViewportVideoPreview({
       muted
       playsInline
       autoPlay={shouldLoad}
-      preload={shouldLoad ? 'metadata' : 'none'}
+      preload={shouldLoad ? 'auto' : 'none'}
       poster={poster}
       className={className}
     >

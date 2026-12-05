@@ -8,7 +8,7 @@ import {
   RotatingAtelierSeal,
   SplitText,
 } from './EditorialMotion';
-import { ViewportVideoPreview } from './ViewportVideoPreview';
+import { ViewportVideoPreview, warmMediaAsset } from './ViewportVideoPreview';
 
 const VIDEO_PREVIEW_SRC = '/assets/optimized/videos/atelier-leo-garcia-2-preview.mp4';
 const VIDEO_LOCAL_SRC = '/assets/optimized/videos/atelier-leo-garcia-2-full.mp4';
@@ -241,17 +241,21 @@ export function AboutArtist() {
                 <RotatingAtelierSeal />
               </motion.div>
 
-              {/* Warm studio ambient halo behind frame */}
-              <motion.div
+              {/* Warm studio ambient halo behind frame (zero blur filter cost) */}
+              <div
                 aria-hidden="true"
-                animate={{ opacity: [0.45, 0.72, 0.45], scale: [0.98, 1.03, 0.98] }}
-                transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-8 rounded-full bg-[#B58A3B]/20 blur-3xl will-change-transform"
+                className="pointer-events-none absolute -inset-10 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(181,138,59,0.22) 0%, rgba(181,138,59,0.05) 45%, transparent 72%)',
+                }}
               />
 
               <motion.button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
+                onMouseEnter={() => warmMediaAsset(VIDEO_LOCAL_SRC)}
+                onTouchStart={() => warmMediaAsset(VIDEO_LOCAL_SRC)}
                 whileHover={{ scale: 1.016 }}
                 whileTap={{ scale: 0.99 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 24 }}

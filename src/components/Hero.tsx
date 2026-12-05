@@ -37,28 +37,28 @@ export function Hero({ onOpenConsultation }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 will-change-transform lg:-translate-x-[12%]"
       >
-        <motion.img
+        <img
           src={HERO_BG_DESKTOP}
-          srcSet={`${HERO_BG_MOBILE} 960w, ${HERO_BG_DESKTOP} 1672w`}
+          srcSet={`${HERO_BG_MOBILE} 800w, ${HERO_BG_DESKTOP} 1440w`}
           sizes="100vw"
-          width={1672}
-          height={941}
+          width={1440}
+          height={810}
           fetchPriority="high"
           decoding="async"
           alt=""
           referrerPolicy="no-referrer"
-          animate={{ scale: [1, 1.035, 1] }}
-          transition={{ repeat: Infinity, duration: 20, ease: 'easeInOut' }}
-          className="w-full h-full object-cover object-[78%_18%] lg:object-[76%_20%] will-change-transform"
+          className="w-full h-full object-cover object-[78%_18%] lg:object-[76%_20%]"
         />
       </motion.div>
 
-      {/* Breathing warm amber rim glow behind Hero headline */}
-      <motion.div
+      {/* Lightweight warm amber radial glow behind Hero headline (zero GPU blur filter) */}
+      <div
         aria-hidden="true"
-        animate={{ opacity: [0.3, 0.55, 0.3], scale: [0.95, 1.05, 0.95] }}
-        transition={{ repeat: Infinity, duration: 6.5, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-[20%] left-[6%] w-[440px] h-[440px] rounded-full bg-[#B58A3B]/14 blur-[120px] z-[1] will-change-transform"
+        className="pointer-events-none absolute top-[14%] left-[2%] w-[520px] h-[520px] rounded-full z-[1]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(181, 138, 59, 0.14) 0%, rgba(181, 138, 59, 0.03) 45%, transparent 72%)',
+        }}
       />
 
       {/* Seamless right-edge curtain blend on desktop */}
